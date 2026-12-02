@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aqua — знакомства</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app">
+    <section class="screen active" data-screen="onboarding">
+      <div class="logo">🌊</div>
+      <h1 class="gradient-text">Добро пожаловать в Aqua</h1>
+      <p class="muted">Здесь знакомятся без шума и лишних слов.</p>
+      <div class="card">
+        <p><b>Шаг 1 из 3</b></p>
+        <p>Как тебя зовут?</p>
+      </div>
+      <button class="btn-primary".glow-pulse {
+  animation: breathe var(--pulse) var(--ease-glow) infinite;
+} data-go="feed">▶️ Начать</button>
+    </section>
+
+    <section class="screen" data-screen="feed">
+    <header class="topbar">
+    <span class="brand gradient-text">Aqua</span>
+    <button class="icon-btn" data-go="profile">👤</button>
+  </header>
+
+  <div class="deck" id="deck">
+    <article class="card profile-card">
+      <div class="photo"><span class="photo-glow"></span></div>
+      <h2>Аня, 24</h2>
+      <p class="muted">📍 Минск · дизайнер</p>
+      <p>Люблю море, кофе и долгие прогулки.</p>
+    </article>
+  </div>
+
+  <div class="actions">
+    <button class="btn-ghost" data-swipe="left">👎 Пропустить</button>
+    <button class="btn-primary glow-pulse" data-swipe="right">❤️ Нравится</button>
+  </div>
+</section>
+      <h1 class="gradient-text">Анкеты</h1>
+      <div class="card">
+        <h2>Аня, 24</h2>
+        <p class="muted">📍 Минск · дизайнер</p>
+        <p>Люблю море, кофе и долгие прогулки.</p>
+      </div>
+      <button class="btn-primary" data-go="match">❤️ Нравится</button>
+      <button class="btn-ghost" data-go="feed">👎 Пропустить</button>
+    </section>
+
+<section class="screen" data-screen="match">
+  <div class="match-wrap">
+    <div class="ripple-box"><span class="ripple"></span><span class="ripple d2"></span></div>
+    <h1 class="gradient-text">Это мэтч</h1>
+    <p>Вы совпали с <b>Аней</b>.</p>
+    <p class="muted">💠 Напиши первым — вода не ждёт.</p>
+    <button class="btn-primary glow-pulse" data-go="feed">💬 Написать</button>
+  </div>
+</section>
+      <h1 class="gradient-text">Это мэтч</h1>
+      <p>Вы совпали с <b>Аней</b>.</p>
+      <button class="btn-primary" data-go="feed">💬 Написать</button>
+    </section>
+    <!-- ПРОФИЛЬ -->
+    <section class="screen" data-screen="profile">
+      <header class="topbar">
+        <button class="icon-btn" data-go="feed">←</button>
+        <span class="brand gradient-text">Профиль</span>
+        <span></span>
+      </header>
+      <div class="card">
+        <div class="photo small"><span class="photo-glow"></span></div>
+        <h2>Артём, 26</h2>
+        <p class="muted">📍 Минск</p>
+        <p>О себе: <span class="muted">люблю воду, код и тишину.</span></p>
+      </div>
+      <button class="btn-primary" data-go="matches">🌊 Мои мэтчи</button>
+      <button class="btn-ghost" data-go="settings">⚙️ Настройки</button>
+    </section>
+
+    <!-- МЭТЧИ -->
+    <section class="screen" data-screen="matches">
+      <header class="topbar">
+        <button class="icon-btn" data-go="profile">←</button>
+        <span class="brand gradient-text">Мэтчи</span>
+        <span></span>
+      </header>
+      <div class="card match-item">
+        <span class="avatar"></span>
+        <div><b>Аня</b><p class="muted">вы совпали сегодня</p></div>
+      </div>
+      <div class="card match-item">
+        <span class="avatar"></span>
+        <div><b>Марина</b><p class="muted">вчера</p></div>
+      </div>
+    </section>
+
+    <!-- НАСТРОЙКИ -->
+    <section class="screen" data-screen="settings">
+      <header class="topbar">
+        <button class="icon-btn" data-go="profile">←</button>
+        <span class="brand gradient-text">Настройки</span>
+        <span></span>
+      </header>
+      <div class="card"><p>🔒 Приватность</p></div>
+      <div class="card"><p>📍 Радиус поиска: 50 км</p></div>
+      <div class="card"><p>🔔 Уведомления</p></div>
+      <button class="btn-ghost" data-go="profile">← Назад в профиль</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

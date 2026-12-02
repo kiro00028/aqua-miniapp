@@ -1,0 +1,196 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #070B12;
+  --card: #0F1620;
+  --card-raised: #16202C;
+  --aqua: #2DD4BF;
+  --cyan: #38BDF8;
+  --glow: rgba(94, 234, 212, 0.30);
+  --text: #E6EDF3;
+  --text-muted: #8B949E;
+  --divider: #21262D;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --ease-water: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-glow: ease-in-out;
+  --dur-base: 400ms;
+  --dur-slow: 700ms;
+  --pulse: 3s;
+}
+
+body {
+  background: radial-gradient(1200px 600px at 50% -10%, #0B1420 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  padding: 20px 20px 40px;
+}
+
+#app { max-width: 480px; margin: 0 auto; }
+
+/* ---------- экраны ---------- */
+.screen { display: none; }
+.screen.active { display: block; animation: floatUp var(--dur-slow) var(--ease-water) both; }
+
+/* ---------- анимации ---------- */
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes breathe {
+  0%,100% { box-shadow: 0 0 18px var(--glow); }
+  50%     { box-shadow: 0 0 40px rgba(94,234,212,0.55), 0 0 8px var(--glow); }
+}
+@keyframes waveGradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- типографика ---------- */
+h1 { font-size: 26px; margin: 14px 0 8px; }
+h2 { font-size: 20px; margin: 10px 0 4px; }
+p  { line-height: 1.45; }
+.muted { color: var(--text-muted); }
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--aqua), var(--cyan), var(--aqua));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: waveGradient 6s var(--ease-glow) infinite;
+}
+
+.logo { font-size: 42px; text-align: center; margin-top: 20px; }
+
+/* ---------- карточки ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 14px 0;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+  animation: floatUp var(--dur-slow) var(--ease-water) both;
+}
+
+/* ---------- кнопки ---------- */
+.btn-primary, .btn-ghost {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 10px;
+  cursor: pointer;
+  border: none;
+  transition: transform 250ms var(--ease-water),
+              box-shadow 400ms var(--ease-water);
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--aqua), var(--cyan));
+  color: #070B12;
+}
+.btn-primary:hover  { transform: translateY(-2px); box-shadow: 0 0 36px var(--glow); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-ghost {
+  background: var(--card-raised);
+  color: var(--text);
+  border: 1px solid var(--divider);
+}
+.btn-ghost:active { transform: scale(0.98); }
+.glow-pulse {
+  animation: breathe var(--pulse) var(--ease-glow) infinite;
+}
+@keyframes ripple {
+  0%   { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+.match-wrap { position: relative; text-align: center; padding: 40px 0 20px; }
+.ripple-box { position: relative; height: 140px; margin-bottom: 10px; }
+.ripple {
+  position: absolute; inset: 0; margin: auto;
+  width: 120px; height: 120px; border-radius: 50%;
+  border: 2px solid var(--aqua);
+  animation: ripple 1.6s var(--ease-water) infinite;
+}
+.ripple.d2 { animation-delay: 0.8s; border-color: var(--cyan); }
+/* ---------- карточка анкеты ---------- */
+.deck { position: relative; min-height: 380px; margin-top: 10px; }
+
+.profile-card {
+  position: relative;
+  will-change: transform;
+}
+
+.photo {
+  height: 260px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #0F1620, #16202C);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.photo-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(300px 200px at 30% 20%, var(--glow), transparent 60%);
+  animation: breathe var(--pulse) var(--ease-glow) infinite;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* ---------- анимации свайпа ---------- */
+@keyframes flyOutRight { to { transform: translateX(120%) rotate(8deg); opacity: 0; } }
+@keyframes flyOutLeft  { to { transform: translateX(-120%) rotate(-8deg); opacity: 0; } }
+
+.profile-card.swipe-right { animation: flyOutRight var(--dur-base) var(--ease-water) forwards; }
+.profile-card.swipe-left  { animation: flyOutLeft  var(--dur-base) var(--ease-water) forwards; }
+/* ---------- топбар ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 10px;
+  transition: background 250ms var(--ease-water);
+}
+.icon-btn:active { background: var(--card-raised); }
+
+/* ---------- маленькое фото в профиле ---------- */
+.photo.small { height: 160px; }
+
+/* ---------- список мэтчей ---------- */
+.match-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--aqua), var(--cyan));
+  box-shadow: 0 0 18px var(--glow);
+  flex-shrink: 0;
+  animation: breathe var(--pulse) var(--ease-glow) infinite;
+}
